@@ -1,1 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9ff">
+  <title>SEO et GEO : comprendre le référencement dans les moteurs de recherche et les IA | Orbitoile</title>
+  <meta name="description" content="SEO et GEO : définitions, différences, fonctionnement de la recherche par IA, bonnes pratiques et limites. Un guide documenté publié par Orbitoile.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://orbitoile.github.io/seo-geo-orbitoile/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="SEO et GEO : comprendre le référencement dans les moteurs de recherche et les IA">
+  <meta property="og:description" content="Un guide documenté pour comprendre le SEO, le GEO, la recherche générative et les limites des optimisations actuelles.">
+  <meta property="og:url" content="https://orbitoile.github.io/seo-geo-orbitoile/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #596a82;
+      --blue: #1769d2;
+      --blue-dark: #104c9e;
+      --blue-soft: #eaf3ff;
+      --line: #dce6f2;
+      --paper: #ffffff;
+      --bg: #f5f9ff;
+      --shadow: 0 16px 42px rgba(27, 68, 120, .08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #073d86; }
+    .skip { position: absolute; left: -9999px; top: 8px; background: white; padding: 10px 14px; z-index: 20; }
+    .skip:focus { left: 8px; }
+    header {
+      background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+    }
+    .topbar { max-width: 1120px; margin: auto; padding: 13px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:-.03em; }
+    .orbit {
+      width: 35px; height: 35px; border-radius: 50%; display:grid; place-items:center;
+      color:white; background:linear-gradient(145deg,#53a8ff,#0752b6); box-shadow:0 5px 16px rgba(23,105,210,.25);
+      font-size:17px;
+    }
+    .topnav { display:flex; gap:20px; font-size:14px; }
+    .topnav a { color:var(--muted); text-decoration:none; }
+    .topnav a:hover { color:var(--blue); }
+    .hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(86,165,255,.22), transparent 28%),
+        linear-gradient(135deg,#edf5ff 0%,#fff 58%,#e8f2ff 100%);
+      border-bottom:1px solid var(--line);
+    }
+    .hero-inner { max-width:1120px; margin:auto; padding:76px 24px 66px; }
+    .eyebrow { color:var(--blue-dark); text-transform:uppercase; font-weight:800; font-size:12px; letter-spacing:.14em; }
+    h1 { max-width:900px; margin:14px 0 20px; font-size:clamp(2.2rem,5vw,4.2rem); line-height:1.08; letter-spacing:-.055em; }
+    .intro { max-width:790px; font-size:1.17rem; line-height:1.7; color:#42546e; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:26px; color:var(--muted); font-size:13px; }
+    .meta span::before { content:""; display:inline-block; width:6px; height:6px; background:var(--blue); border-radius:50%; margin:0 9px 2px 0; }
+    .layout { max-width:1120px; margin:44px auto 80px; padding:0 24px; display:grid; grid-template-columns:260px minmax(0,1fr); gap:34px; align-items:start; }
+    aside { position:sticky; top:88px; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
+    aside h2 { font-size:13px; text-transform:uppercase; letter-spacing:.1em; margin:0 0 13px; color:var(--muted); }
+    aside ol { margin:0; padding-left:20px; }
+    aside li { padding:5px 0; font-size:14px; line-height:1.45; }
+    aside a { text-decoration:none; color:#334963; }
+    aside a:hover { color:var(--blue); }
+    main { min-width:0; }
+    article { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(24px,4vw,54px); box-shadow:var(--shadow); }
+    article section { padding:0 0 32px; margin:0 0 32px; border-bottom:1px solid var(--line); }
+    article section:last-of-type { border:0; margin-bottom:0; padding-bottom:0; }
+    h2 { font-size:clamp(1.55rem,3vw,2rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 17px; }
+    h3 { font-size:1.15rem; line-height:1.35; margin:25px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { padding-left:23px; }
+    li { margin:7px 0; }
+    .callout { margin:22px 0; padding:18px 20px; border-left:4px solid var(--blue); background:var(--blue-soft); border-radius:0 12px 12px 0; color:#263f60; }
+    .note { color:var(--muted); font-size:.92rem; }
+    .stat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
+    .stat { border:1px solid var(--line); border-radius:14px; padding:18px; background:#fbfdff; }
+    .stat strong { display:block; font-size:1.8rem; color:var(--blue-dark); letter-spacing:-.04em; }
+    .stat span { color:var(--muted); font-size:.88rem; }
+    .table-wrap { overflow-x:auto; margin:20px 0; }
+    table { border-collapse:collapse; width:100%; min-width:520px; font-size:.94rem; }
+    th,td { padding:12px 14px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#eff6ff; color:#213c60; }
+    .sources { background:#f8fbff; border:1px solid var(--line); border-radius:16px; padding:24px; margin-top:28px; }
+    .sources h2 { font-size:1.35rem; }
+    .sources ol { padding-left:21px; }
+    .sources li { margin:10px 0; overflow-wrap:anywhere; }
+    .author { margin-top:26px; padding:22px; border-radius:16px; background:#102f59; color:white; }
+    .author p { color:#dceaff; margin-bottom:12px; }
+    .author a { color:#fff; font-weight:700; }
+    footer { border-top:1px solid var(--line); background:white; color:var(--muted); }
+    .foot { max-width:1120px; margin:auto; padding:28px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:13px; }
+    @media (max-width:820px) {
+      .layout { grid-template-columns:1fr; margin-top:24px; }
+      aside { position:static; }
+      .topnav { display:none; }
+      .hero-inner { padding-top:54px; }
+    }
+    @media (max-width:520px) {
+      .hero-inner { padding-left:18px; padding-right:18px; }
+      .layout { padding:0 14px; }
+      article { padding:23px 19px; }
+      .stat-grid { grid-template-columns:1fr; }
+      body { font-size:15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SEO et GEO : comprendre le référencement dans les moteurs de recherche et les intelligences artificielles",
+    "description": "Un guide documenté sur le SEO, le GEO, la recherche générative, les bonnes pratiques et les limites des optimisations actuelles.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "Alexandre Mizzi",
+      "url": "https://orbitoile.fr/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Orbitoile",
+      "url": "https://orbitoile.fr/"
+    },
+    "mainEntityOfPage": "https://orbitoile.github.io/seo-geo-orbitoile/",
+    "about": [
+      {"@type":"Thing","name":"Search engine optimization"},
+      {"@type":"Thing","name":"Generative engine optimization"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="https://orbitoile.fr/" aria-label="Orbitoile, accueil">
+        <span class="orbit" aria-hidden="true">◎</span><span>ORBITOILE</span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a href="#seo">SEO</a><a href="#geo">GEO</a><a href="#pratiques">Bonnes pratiques</a><a href="#limites">Limites</a><a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
 
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Guide indépendant · SEO & recherche par IA</div>
+      <h1>SEO et GEO : comprendre le référencement dans les moteurs de recherche et les intelligences artificielles</h1>
+      <p class="intro">Le référencement ne se résume plus à la position d'une page dans une liste de résultats. Les moteurs de recherche intègrent désormais des réponses générées par l'intelligence artificielle. Comprendre cette évolution suppose de distinguer ce qui est établi, ce qui est observé et ce qui reste encore à démontrer.</p>
+      <div class="meta">
+        <span>Par Alexandre Mizzi · Orbitoile</span>
+        <span>Publié le 1er décembre 2026</span>
+        <span>Dernière vérification : 1er décembre 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside aria-label="Sommaire de l'article">
+      <h2>Dans ce guide</h2>
+      <ol>
+        <li><a href="#seo">Le SEO : visibilité et classement</a></li>
+        <li><a href="#geo">Le GEO : visibilité dans les réponses IA</a></li>
+        <li><a href="#difference">SEO et GEO : différences et complémentarité</a></li>
+        <li><a href="#fonctionnement">Comment fonctionnent les moteurs IA</a></li>
+        <li><a href="#pratiques">Les pratiques techniques et éditoriales</a></li>
+        <li><a href="#limites">Les limites et les réalités du GEO</a></li>
+        <li><a href="#orbitoile">L'approche Orbitoile</a></li>
+      </ol>
+    </aside>
+
+    <main id="contenu">
+      <article>
+        <section id="seo">
+          <h2>1. Le SEO : la visibilité par le classement</h2>
+          <p>Le SEO (<em>Search Engine Optimization</em>, ou référencement naturel) regroupe les pratiques qui aident les moteurs de recherche à explorer, comprendre et présenter les pages d'un site en réponse aux recherches des internautes. L'objectif est de rendre une page pertinente et accessible, puis d'obtenir une visibilité qui peut générer des visites et des contacts.</p>
+          <p>On regroupe généralement le travail SEO autour de trois dimensions complémentaires :</p>
+          <ul>
+            <li><strong>Le contenu :</strong> répondre précisément aux besoins et à l'intention de recherche, avec des informations utiles, fiables et suffisamment approfondies.</li>
+            <li><strong>La popularité et la réputation :</strong> obtenir des liens et des mentions pertinents, dans un contexte éditorial légitime. Le nombre de liens seul ne suffit pas à mesurer leur qualité.</li>
+            <li><strong>La technique :</strong> permettre l'exploration et l'indexation, proposer une architecture claire, des pages accessibles, rapides et adaptées aux mobiles.</li>
+          </ul>
+          <p>Le SEO ne se mesure pas uniquement à une position moyenne. Il faut également observer les impressions, les clics, les requêtes, les pages qui attirent des visiteurs, les conversions et la qualité des contacts obtenus.</p>
+          <div class="callout"><strong>Un repère à remettre dans son contexte :</strong> BrightEdge indiquait en 2019 que la recherche organique représentait 53 % du trafic web suivi dans son étude, tandis que la recherche organique et payante réunies en représentaient 68 %. Ces chiffres décrivent l'échantillon et la période de cette étude ; ils ne constituent pas une mesure du trafic mondial en 2026.</div>
+          <p class="note">Source : <a href="https://www.brightedge.com/blog/organic-share-of-traffic-increases-to-53" target="_blank" rel="noopener noreferrer">BrightEdge, Organic Share of Traffic Increases to 53% (2019)</a>.</p>
+        </section>
+
+        <section id="geo">
+          <h2>2. Le GEO : la visibilité dans les réponses générées par l'IA</h2>
+          <p>Le GEO (<em>Generative Engine Optimization</em>, ou optimisation pour les moteurs génératifs) désigne les démarches visant à améliorer la possibilité qu'un contenu ou une marque soit retrouvé, utilisé, mentionné ou cité dans une réponse produite par un système d'IA générative.</p>
+          <p>Ces systèmes peuvent inclure des fonctions de recherche web ou de récupération de documents. Selon le produit et le mode utilisé, ils peuvent sélectionner des pages, extraire des passages, comparer plusieurs sources puis construire une réponse synthétique. Les plateformes ne reposent pas toutes sur la même architecture et leurs mécanismes évoluent.</p>
+          <p>Le terme GEO a notamment été formalisé dans l'article de recherche <em>GEO: Generative Engine Optimization</em>, déposé sur arXiv le 16 novembre 2023 par des chercheurs associés à Princeton, Georgia Tech et l'Allen Institute for AI. L'article a ensuite été présenté à la conférence ACM SIGKDD 2024.</p>
+          <p>Les auteurs rapportent des gains de visibilité pouvant atteindre 40 % dans leur environnement expérimental. Ce résultat ne signifie pas qu'une entreprise peut augmenter de 40 % ses visites, ses citations dans ChatGPT ou sa probabilité d'être recommandée. Il dépend du protocole et des conditions de l'expérience.</p>
+          <div class="callout">Le GEO est un champ de pratiques et de recherche encore jeune. Il n'existe pas de recette universelle ni de garantie de citation dans une réponse d'IA.</div>
+          <p class="note">Sources : <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer">article fondateur sur arXiv</a> · <a href="https://doi.org/10.1145/3637528.3671900" target="_blank" rel="noopener noreferrer">publication ACM SIGKDD 2024</a>.</p>
+        </section>
+
+        <section id="difference">
+          <h2>3. SEO et GEO : différences et complémentarité</h2>
+          <p>Le SEO et le GEO ne poursuivent pas exactement le même résultat observable. Le SEO vise notamment la visibilité d'une page dans les résultats de recherche et les visites qu'elle peut générer. Le GEO s'intéresse aussi à la présence d'un contenu dans une réponse générée : citation avec lien, mention de marque ou reprise d'une information.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dimension</th><th>SEO</th><th>GEO</th></tr></thead>
+              <tbody>
+                <tr><td>Environnement</td><td>Moteurs de recherche et résultats classiques</td><td>Fonctions de recherche et réponses génératives</td></tr>
+                <tr><td>Résultat observé</td><td>Impressions, positions, clics et conversions</td><td>Présence, mentions, citations, liens et influence possible</td></tr>
+                <tr><td>Travail utile</td><td>Contenu pertinent, technique, architecture, réputation</td><td>Les mêmes fondamentaux, avec une attention à la clarté, à la vérifiabilité et à la récupération des informations</td></tr>
+                <tr><td>Mesure</td><td>Search Console, analytics, suivi des conversions</td><td>Tests répétés, analyse des citations et suivi du trafic référent lorsqu'il existe</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Cette distinction ne doit pas conduire à opposer les deux disciplines. Un contenu clair, exact, bien organisé et accessible peut être utile aux internautes, aux moteurs classiques et aux systèmes d'IA qui recherchent des sources.</p>
+          <p>Il faut toutefois distinguer une citation d'une visite. Une marque peut être mentionnée sans qu'un internaute clique sur son site. Inversement, une page peut attirer du trafic depuis un moteur de recherche sans être reprise dans une réponse générative.</p>
+        </section>
+
+        <section id="fonctionnement">
+          <h2>4. Comment fonctionnent réellement les moteurs IA</h2>
+          <p>Certains systèmes de recherche générative utilisent des techniques proches du RAG (<em>Retrieval-Augmented Generation</em>, ou génération augmentée par récupération). Dans ce type d'architecture, le système récupère des documents ou des passages pertinents, puis les utilise comme contexte pour produire une réponse. Cette description est un modèle général : elle ne signifie pas que tous les assistants fonctionnent de façon identique ni que chaque réponse déclenche une recherche web.</p>
+          <h3>Une chaîne de traitement en plusieurs étapes</h3>
+          <ol>
+            <li><strong>Exploration et disponibilité :</strong> une page doit pouvoir être découverte et accessible au système concerné.</li>
+            <li><strong>Recherche et récupération :</strong> le système cherche des documents susceptibles de répondre à la question.</li>
+            <li><strong>Sélection et mise en contexte :</strong> certaines pages ou certains passages sont retenus, selon des critères qui varient selon le produit.</li>
+            <li><strong>Génération :</strong> le modèle rédige une réponse à partir du contexte disponible et de ses autres capacités.</li>
+            <li><strong>Citation éventuelle :</strong> le produit peut afficher des liens ou attribuer certaines informations à des sources.</li>
+          </ol>
+          <p>Les mécanismes propres à chaque plateforme doivent être décrits avec prudence. Par exemple, une étude de Seer Interactive publiée en février 2025 a comparé plus de 500 citations de SearchGPT aux résultats de recherche obtenus pour les mêmes questions. Dans cet échantillon, plus de 87 % des citations correspondaient aux résultats organiques du top 20 de Bing ; la plupart se situaient dans le top 10. La correspondance avec Google était de 56 %.</p>
+          <p>Cette étude montre une corrélation dans un échantillon et à une date donnée. Elle ne prouve pas que ChatGPT dépend exclusivement de Bing, ni que cette relation est inchangée aujourd'hui. OpenAI documente son propre robot OAI-SearchBot et précise que l'autorisation de son exploration aide les sites à être éligibles aux résultats de recherche de ChatGPT. La présence dans les résultats n'est toutefois pas garantie.</p>
+          <p>Google indique de son côté que les bonnes pratiques SEO habituelles restent pertinentes pour AI Overviews et AI Mode. Une page doit notamment être indexable et respecter les exigences de la recherche Google ; aucune optimisation spéciale ni donnée structurée spécifique à l'IA n'est requise pour être éligible.</p>
+          <div class="callout"><strong>À retenir :</strong> ne cherchez pas à deviner un unique « algorithme des IA ». Vérifiez plutôt que vos pages sont accessibles, utiles, exactes et compréhensibles, puis observez les résultats réels sur les plateformes qui comptent pour votre activité.</div>
+          <p class="note">Sources : <a href="https://www.seerinteractive.com/insights/87-percent-of-searchgpt-citations-match-bings-top-results" target="_blank" rel="noopener noreferrer">Seer Interactive, 6 février 2025</a> · <a href="https://help.openai.com/fr-fr/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI : recherche web et éligibilité des sites</a> · <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search Central : fonctionnalités IA</a>.</p>
+        </section>
+
+        <section id="pratiques">
+          <h2>5. Les pratiques techniques et éditoriales utiles</h2>
+          <p>Il n'existe pas de liste officielle de facteurs GEO pondérés ni de balisage capable de garantir une citation. Les recommandations les plus solides consistent à appliquer les fondamentaux du référencement et à publier des informations que les lecteurs peuvent comprendre et vérifier.</p>
+          <h3>Rendre le contenu accessible</h3>
+          <ul>
+            <li>Vérifier que les pages importantes renvoient une réponse HTTP correcte et ne sont pas bloquées par erreur.</li>
+            <li>Contrôler les règles de <code>robots.txt</code>, les balises <code>noindex</code>, les redirections et les éventuelles protections CDN ou pare-feu.</li>
+            <li>Autoriser les robots utiles à l'objectif recherché, notamment OAI-SearchBot si l'on souhaite être éligible à la recherche ChatGPT.</li>
+            <li>Présenter le contenu essentiel sous forme de texte accessible, avec une structure HTML sémantique et des liens internes compréhensibles.</li>
+            <li>Soigner l'expérience mobile, la performance, la sécurité HTTPS et la stabilité des URL.</li>
+          </ul>
+          <h3>Publier des informations faciles à comprendre et à vérifier</h3>
+          <ul>
+            <li>Répondre clairement à la question principale, sans détour inutile.</li>
+            <li>Définir les termes techniques et expliquer les sigles lors de leur première apparition.</li>
+            <li>Présenter les faits, les dates, les chiffres et les limites avec leurs sources.</li>
+            <li>Identifier l'auteur, son expérience pertinente et la date de publication ou de mise à jour.</li>
+            <li>Éviter les formulations vagues, les chiffres sans méthodologie et les affirmations impossibles à vérifier.</li>
+            <li>Maintenir une cohérence entre le site, les profils professionnels et les sources externes qui parlent de l'organisation.</li>
+          </ul>
+          <h3>Utiliser les données structurées à bon escient</h3>
+          <p>Schema.org permet de décrire le contenu d'une page à l'aide de types et de propriétés compréhensibles par les machines. Pour un article technique, <code>TechArticle</code> peut être adapté si la page correspond réellement à cette définition. JSON-LD est un format recommandé par Google pour implémenter les données structurées.</p>
+          <p>Les données structurées doivent décrire fidèlement ce que le lecteur voit. Elles ne constituent pas une preuve de qualité, ne garantissent pas un résultat enrichi et ne sont pas un raccourci vers les citations IA. Google précise qu'aucun balisage spécial n'est requis pour apparaître dans ses fonctionnalités génératives.</p>
+          <p class="note">Sources : <a href="https://schema.org/TechArticle" target="_blank" rel="noopener noreferrer">Schema.org : TechArticle</a> · <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener noreferrer">Google : introduction aux données structurées</a> · <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google : fonctionnalités IA et sites web</a>.</p>
+        </section>
+
+        <section id="limites">
+          <h2>6. Les limites et les réalités du GEO</h2>
+          <p>Le GEO est un domaine récent. Les outils, les interfaces et les systèmes de récupération évoluent rapidement. Les études disponibles n'utilisent pas toutes les mêmes questions, les mêmes moteurs, les mêmes périodes ni les mêmes indicateurs. Il est donc risqué de transformer un résultat ponctuel en règle universelle.</p>
+          <h3>Les résultats expérimentaux ne sont pas des promesses commerciales</h3>
+          <p>Le gain pouvant atteindre 40 % rapporté dans l'étude fondatrice de GEO concerne une mesure de visibilité dans un protocole expérimental précis. Il ne démontre pas qu'une optimisation donnée produira le même effet sur un site réel, dans un moteur différent ou sur le trafic d'une entreprise.</p>
+          <p>Une revue critique publiée sur arXiv en juillet 2026 examine 45 travaux liés au GEO. Son auteur souligne l'hétérogénéité des méthodes et des métriques. La revue estime que la pertinence thématique et la position d'un document dans le contexte récupéré sont des leviers récurrents dans les études examinées, mais qu'aucune technique ne démontre un effet causal stable, longitudinal et commun à toutes les plateformes sur la découvrabilité organique et les comportements en aval. Il s'agit d'un préprint de revue, pas d'une preuve définitive.</p>
+          <h3>Le trafic issu des assistants IA reste à mesurer au cas par cas</h3>
+          <p>Une analyse publiée par Marie Haynes en octobre 2026 porte sur douze mois de données GA4 de 100 sites, représentant plus de 145 millions de sessions. Dans cet échantillon, les sessions attribuées à ChatGPT représentaient 0,62 % du volume des sessions Google organiques ; l'ensemble des assistants IA étudiés atteignait 0,73 %. Parmi les 55 sites qui suivaient des conversions, le taux de conversion rapporté était supérieur pour ChatGPT, mais Google organique générait 27 fois plus de conversions que l'ensemble des assistants IA.</p>
+          <p>Ces chiffres ne sont pas une moyenne universelle. Ils dépendent des sites étudiés, de leur secteur, du paramétrage analytique et de la définition des conversions. Ils ne mesurent pas non plus les effets de notoriété ou les parcours qui commencent dans une IA et se terminent ailleurs. Ils invitent surtout à mesurer les résultats plutôt qu'à supposer que le GEO produit automatiquement du chiffre d'affaires.</p>
+          <div class="stat-grid">
+            <div class="stat"><strong>0,62 %</strong><span>Sessions ChatGPT rapportées au volume Google organique dans l'échantillon de Marie Haynes.</span></div>
+            <div class="stat"><strong>0,73 %</strong><span>Sessions de l'ensemble des assistants IA rapportées au volume Google organique dans le même échantillon.</span></div>
+          </div>
+          <p>La conclusion raisonnable n'est donc ni que le GEO est inutile, ni qu'il remplace le SEO. Il peut constituer un axe de visibilité complémentaire, mais son intérêt doit être évalué en fonction du public, du secteur, des objectifs et des données disponibles. Pour de nombreuses petites entreprises, les fondamentaux du SEO local, la qualité du site, les avis clients et la conversion restent prioritaires.</p>
+          <p class="note">Sources : <a href="https://arxiv.org/abs/2607.14035" target="_blank" rel="noopener noreferrer">Olivier Martinez, revue critique de 45 études, juillet 2026 (préprint)</a> · <a href="https://www.mariehaynes.com/geo-is-a-distraction/" target="_blank" rel="noopener noreferrer">Marie Haynes, analyse de 100 sites, 21 octobre 2026</a> · <a href="https://searchengineland.com/chatgpt-sends-less-than-googles-traffic-497705" target="_blank" rel="noopener noreferrer">Search Engine Land : présentation et limites de l'analyse</a>.</p>
+        </section>
+
+        <section id="orbitoile">
+          <h2>7. Orbitoile : le référencement pensé dès la conception</h2>
+          <p>Orbitoile est un studio web indépendant basé à Lyon, fondé par Alexandre Mizzi. Il conçoit des sites internet sur mesure pour les artisans, commerçants, indépendants et petites entreprises.</p>
+          <p>La démarche consiste à intégrer les bases du référencement dès la conception : structure HTML, hiérarchie des titres, métadonnées, architecture des pages, maillage interne, accessibilité du contenu et performances techniques. Le référencement local et la cohérence des informations de l'entreprise font également partie de la réflexion.</p>
+          <p>Un site techniquement propre ne garantit pas une première position dans Google ni une citation par une intelligence artificielle. Il fournit toutefois une base plus claire et plus solide pour être exploré, compris et utilisé par les internautes comme par les systèmes de recherche.</p>
+          <p>Orbitoile propose des sites vitrines, des sites avec prise de rendez-vous et des boutiques en ligne, avec une approche sur mesure et sans abonnement mensuel de création.</p>
+          <div class="author">
+            <strong>À propos de l'auteur</strong>
+            <p>Alexandre Mizzi est le fondateur d'Orbitoile, studio web indépendant à Lyon. Il travaille sur la création de sites internet et le référencement naturel, avec un intérêt particulier pour les évolutions de la recherche et de la visibilité dans les systèmes d'IA.</p>
+            <a href="https://orbitoile.fr/" target="_blank" rel="noopener noreferrer">Découvrir Orbitoile et ses services →</a>
+          </div>
+        </section>
+
+        <div class="sources" id="sources">
+          <h2>Sources et références</h2>
+          <p class="note">Les références ci-dessous permettent de retrouver les publications et documentations utilisées pour rédiger ce guide. Les études ponctuelles sont présentées comme telles et ne doivent pas être interprétées comme des règles universelles.</p>
+          <ol>
+            <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer">Aggarwal et al., GEO: Generative Engine Optimization</a>, arXiv, 16 novembre 2023.</li>
+            <li><a href="https://doi.org/10.1145/3637528.3671900" target="_blank" rel="noopener noreferrer">GEO: Generative Engine Optimization</a>, actes ACM SIGKDD 2024.</li>
+            <li><a href="https://www.seerinteractive.com/insights/87-percent-of-searchgpt-citations-match-bings-top-results" target="_blank" rel="noopener noreferrer">Seer Interactive, 87% of SearchGPT Citations Match Bing’s Top Results</a>, 6 février 2025.</li>
+            <li><a href="https://help.openai.com/fr-fr/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI, Rechercher sur le Web avec ChatGPT</a>.</li>
+            <li><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search Central, AI features and your website</a>.</li>
+            <li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener noreferrer">Google Search Central, Introduction to structured data</a>.</li>
+            <li><a href="https://schema.org/TechArticle" target="_blank" rel="noopener noreferrer">Schema.org, TechArticle</a>.</li>
+            <li><a href="https://arxiv.org/abs/2607.14035" target="_blank" rel="noopener noreferrer">Olivier Martinez, Optimizing Visibility in Generative Engines: A Critical Survey</a>, arXiv, 15 juillet 2026. Prépublication.</li>
+            <li><a href="https://www.mariehaynes.com/geo-is-a-distraction/" target="_blank" rel="noopener noreferrer">Marie Haynes, GEO is a distraction</a>, 21 octobre 2026.</li>
+            <li><a href="https://searchengineland.com/chatgpt-sends-less-than-googles-traffic-497705" target="_blank" rel="noopener noreferrer">Search Engine Land, ChatGPT sends less than 1% of Google’s traffic: Data</a>, 21 octobre 2026.</li>
+            <li><a href="https://www.brightedge.com/blog/organic-share-of-traffic-increases-to-53" target="_blank" rel="noopener noreferrer">BrightEdge, Organic Share of Traffic Increases to 53%</a>, 2019.</li>
+          </ol>
+        </div>
+        <p class="note" style="margin-top:22px">Document informatif. Les moteurs de recherche et les systèmes d'IA modifient régulièrement leurs fonctionnalités. Les constats et recommandations doivent être réévalués à mesure que de nouvelles documentations et études deviennent disponibles.</p>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 Orbitoile · Publication indépendante</span>
+      <span><a href="https://orbitoile.fr/">orbitoile.fr</a> · SEO & GEO</span>
+    </div>
+  </footer>
+</body>
+</html>
